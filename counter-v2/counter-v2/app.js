@@ -8,19 +8,27 @@ const state = {
 function renderList() {
   // target the log-list class
   // be sure to check for errors
-  // Your code here
+  const logList = document.querySelector(".log-list");
+  if (!logList) {
+    return;
+  }
 
   // This code add a new entry to the log card
   // use the <li> tag
   if (state.count >= 1) {
-    log.innerHTML += ____________________________;
+    const newLogEntry = document.createElement("li");
+    newLogEntry.textContent = `Count changed to: ${state.count}`;
+    logList.appendChild(newLogEntry);
   }
 }
 
 function renderProgress() {
   // target the progress-fill class
   // be sure to check for errors
-  // Your code here
+  const progress = document.querySelector(".progress-fill");
+  if (!progress) {
+    return;
+  }
 
   // This code chages the progress bar. Nothing to do here
   progress.style.width = `${state.count}%`;
@@ -40,8 +48,8 @@ function renderDisplay() {
 // component's render function is called
 function render() {
   renderList();
-  //  _______________
-  //  _______________
+  renderProgress();
+  renderDisplay();
 }
 
 emitter.on("count:changed", (count) => {
